@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download KROKI
+    url: https://github.com/lordofsunshine/kroki/releases/latest
+    about: Latest installer for Windows 10 and 11.

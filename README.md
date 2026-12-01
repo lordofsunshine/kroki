@@ -5,6 +5,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/lordofsunshine/kroki/releases/latest"><img src="https://img.shields.io/github/v/release/lordofsunshine/kroki?label=release" alt="Latest release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lordofsunshine/kroki" alt="License" /></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational" alt="Platform" />
+  <img src="https://img.shields.io/badge/.NET-10-512bd4" alt=".NET 10" />
+</p>
+
+<p align="center">
   <img src="https://i.postimg.cc/ncXtTgh5/image.png" alt="KROKI interface preview" width="100%" />
 </p>
 
@@ -20,13 +27,19 @@
 
 ### Overview
 
-KROKI is an AI agent for Windows 10 and 11 that turns prompts into visual explanations of software projects.
+KROKI is an AI agent for Windows 10 and 11 that turns prompts into visual explanations of software projects. It is a native desktop application written in C# with WPF on .NET 10: the model describes a diagram, and KROKI draws it locally.
 
 Instead of relying on long text responses, KROKI presents information through illustrations. This makes project structures and their internal logic easier to understand without requiring knowledge of the programming language used by the project.
 
 KROKI can help you understand a project without having to read lengthy explanations from coding assistants such as Cursor or Codex.
 
 The application interface is built primarily around icons and contains very little text. It is designed for English and Russian. When generating an illustration, the AI model detects the language of your prompt and uses it for short annotations.
+
+### Under the hood
+
+KROKI is a WPF desktop application on .NET 10 with no browser runtime and no embedded web view. The model returns a compact scene description in the KROKI vector format — shapes, labels and connectors — and the local renderer turns it into a diagram.
+
+The code is split by responsibility: `Kroki/Agent` runs prompts and tools, `Kroki/Ai` talks to OpenAI-compatible endpoints, `Kroki/Render` draws scenes, `Kroki/Vision` handles screen capture and OCR, `Kroki/Storage` keeps settings and history, `Kroki/Ui` and `Kroki/Theme` build the interface. `installer/` contains the Inno Setup script.
 
 ### Features
 
@@ -173,13 +186,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### О программе
 
-KROKI - это ИИ-агент для Windows 10 и 11, который превращает запросы в визуальные объяснения устройства программных проектов.
+KROKI - это ИИ-агент для Windows 10 и 11, который превращает запросы в визуальные объяснения устройства программных проектов. Это нативное настольное приложение на C# с WPF и .NET 10: модель описывает схему, а KROKI рисует её локально.
 
 Вместо длинных текстовых ответов KROKI представляет информацию в виде иллюстраций. Это позволяет разобраться в структуре проекта и его внутренней логике без необходимости знать язык программирования, на котором он написан.
 
 KROKI позволяет изучать проекты без необходимости читать длинные объяснения, которые выдают такие инструменты для разработки, как Cursor и Codex.
 
 Интерфейс приложения в основном построен на иконках и содержит минимум текста. Приложение рассчитано на английский и русский языки. При создании иллюстрации ИИ-модель определяет язык запроса и использует его для коротких подписей.
+
+### Как это устроено
+
+KROKI - настольное приложение WPF на .NET 10 без браузерного рантайма и без встроенного web view. Модель возвращает компактное описание сцены в векторном формате KROKI - фигуры, подписи и связи, - а локальный отрисовщик превращает его в схему.
+
+Код разделён по назначению: `Kroki/Agent` выполняет запросы и инструменты, `Kroki/Ai` работает с OpenAI-совместимыми endpoint, `Kroki/Render` рисует сцены, `Kroki/Vision` отвечает за захват экрана и OCR, `Kroki/Storage` хранит настройки и историю, `Kroki/Ui` и `Kroki/Theme` строят интерфейс. В `installer/` лежит скрипт Inno Setup.
 
 ### Возможности
 
