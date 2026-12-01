@@ -1,0 +1,466 @@
+<Window x:Class="Kroki.Ui.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KROKI"
+        Width="1040" Height="760"
+        MinWidth="420" MinHeight="560"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        FontFamily="{StaticResource UiFont}"
+        TextOptions.TextFormattingMode="Ideal"
+        Loaded="Window_Loaded"
+        KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="#8B8883"/>
+            <Setter Property="Margin" Value="2,0,0,7"/>
+        </Style>
+        <Style x:Key="FieldBorder" TargetType="Border">
+            <Setter Property="Background" Value="#262427"/>
+            <Setter Property="CornerRadius" Value="11"/>
+            <Setter Property="BorderBrush" Value="#353236"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Height" Value="44"/>
+        </Style>
+        <Style x:Key="FieldInput" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#F2EFEA"/>
+            <Setter Property="CaretBrush" Value="#C9F53B"/>
+            <Setter Property="FontSize" Value="14.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="FieldPassword" TargetType="PasswordBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#F2EFEA"/>
+            <Setter Property="CaretBrush" Value="#C9F53B"/>
+            <Setter Property="FontSize" Value="14.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="TileBtn" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Width" Value="98"/>
+            <Setter Property="Height" Value="84"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#C9C4BD"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" Background="#252326" CornerRadius="15"
+                                BorderBrush="Transparent" BorderThickness="1.5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#2E2B2F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="LangBtn" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Foreground" Value="#B7B0A8"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" Background="Transparent" CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#25FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Height" Value="54"/>
+            <Setter Property="Padding" Value="22,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#23211E"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" CornerRadius="27" Background="{StaticResource LimeGradient}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.94"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SwitchToggle" TargetType="ToggleButton">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Width" Value="54"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Track" CornerRadius="15" Background="#3D3A40" BorderBrush="#4A464C" BorderThickness="1">
+                            <Border x:Name="Knob" Width="20" Height="20" CornerRadius="10"
+                                    Background="#A8A39C" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="#4C5A28"/>
+                                <Setter TargetName="Knob" Property="Background" Value="#C9F53B"/>
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,4,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ModelCombo" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#F2EFEA"/>
+            <Setter Property="Background" Value="#262427"/>
+            <Setter Property="BorderBrush" Value="#353236"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14.5"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="#F2EFEA"/>
+                        <Setter Property="Padding" Value="10,7"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="Bg" Background="Transparent" CornerRadius="7"
+                                            Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter TargetName="Bg" Property="Background" Value="#3A373C"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="11"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+                            <Grid Margin="14,0,44,0">
+                                <TextBox x:Name="PART_EditableTextBox" Background="Transparent" BorderThickness="0"
+                                         Foreground="{TemplateBinding Foreground}" CaretBrush="#C9F53B"
+                                         FontSize="{TemplateBinding FontSize}" VerticalContentAlignment="Center"
+                                         Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         IsReadOnly="{TemplateBinding IsReadOnly}"/>
+                            </Grid>
+                            <ToggleButton x:Name="Toggle" Focusable="False" Width="34" Height="34"
+                                          HorizontalAlignment="Right" Margin="0,0,6,0" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent">
+                                            <Path Data="M2,5 L7,10 L12,5" Width="14" Height="14" Stretch="Uniform"
+                                                  Stroke="#C9C4BD" StrokeThickness="1.8" StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round" HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom"
+                                   AllowsTransparency="True" Focusable="False" VerticalOffset="4">
+                                <Border Background="#262427" CornerRadius="10" BorderBrush="#353236"
+                                        BorderThickness="1" Padding="4"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ScrollViewer MaxHeight="200">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#C9F53B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid MouseLeftButtonDown="OnDrag">
+        <Border CornerRadius="22" Background="#121314" BorderBrush="#2A282C" BorderThickness="1">
+            <Grid Margin="22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="LeftColumn" Width="372"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="LeftPanel" Grid.Column="0" CornerRadius="20" Background="{StaticResource LimeGradient}" Margin="0,0,20,0">
+                    <Grid Margin="30,26,30,26">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Assets/logo.png" Width="34" Height="34"/>
+                            <TextBlock Text="KROKI" FontSize="20" FontWeight="SemiBold" Foreground="#23211E"
+                                       Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Path Width="46" Height="46" Stretch="Uniform"
+                                      Stroke="#23211E" StrokeThickness="2.1" Fill="Transparent"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Data="M9,14 A5,5 0 1 0 9,4 A5,5 0 1 0 9,14 Z M13,9 L24,9 M20,9 V13 M17,9 V12"/>
+                                <Path Width="30" Height="22" Margin="12,0" Stretch="Uniform"
+                                      Stroke="#23211E" StrokeThickness="2" Fill="Transparent"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Data="M2,11 H21 M15,4.5 L21.5,11 L15,17.5"/>
+                                <Path Width="42" Height="46" Stretch="Uniform"
+                                      Stroke="#23211E" StrokeThickness="2.1" Fill="Transparent"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Data="M8,3 V8 M16,3 V8 M4.5,8 H19.5 V13 A7.5,7.5 0 0 1 4.5,13 Z M12,20.5 V24"/>
+                                <Path Width="30" Height="22" Margin="12,0" Stretch="Uniform"
+                                      Stroke="#23211E" StrokeThickness="2" Fill="Transparent"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      Data="M2,11 H21 M15,4.5 L21.5,11 L15,17.5"/>
+                                <Grid Width="56" Height="56">
+                                    <Ellipse Fill="#1A23211E"/>
+                                    <Path Data="M4,12.5 L9.5,18 L20,6.5" Width="26" Height="26"
+                                          Stroke="#23211E" StrokeThickness="2.6" Fill="Transparent"
+                                          Stretch="Uniform" StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <Path Width="96" Height="96" Stretch="Uniform" Margin="0,26,0,0"
+                                  Stroke="#23331A" StrokeThickness="1.3" Fill="Transparent"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Data="M14,7 A4,4 0 1 0 10,11 L4,17 V20 H7 V18 H9 V16 H11 L14,13 A4,4 0 0 0 14,7 Z"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                            <Path Width="16" Height="18" Stretch="Uniform" Stroke="#23211E" StrokeThickness="1.8"
+                                  Fill="Transparent" Data="M5,9 V7 A5,5 0 0 1 15,7 V9 M4,9 H16 V18 H4 Z"/>
+                            <TextBlock Text="Windows Credential Manager" FontSize="11.5" Foreground="#3B4A25"
+                                       Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Column="1" Margin="8,2,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Width="20" Height="20" Stretch="Uniform" Stroke="#C9F53B" StrokeThickness="1.8"
+                                  Fill="Transparent" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Data="M9,2 V8 M15,2 V8 M6,8 H18 V13 A6,6 0 0 1 6,13 Z M12,19 V23"/>
+                            <TextBlock x:Name="HeadTitle" Text="Подключение" FontSize="21" FontWeight="SemiBold"
+                                       Foreground="#F2EFEA" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button x:Name="LangRuBtn" Style="{StaticResource LangBtn}" Content="RU" Click="OnLangRu"
+                                    AutomationProperties.Name="Русский" AutomationProperties.HelpText="язык интерфейса"/>
+                            <Button x:Name="LangEnBtn" Style="{StaticResource LangBtn}" Content="EN" Click="OnLangEn"
+                                    AutomationProperties.Name="English" AutomationProperties.HelpText="interface language"/>
+                            <Button Style="{StaticResource WinBtn}" Click="OnClose" Margin="8,0,0,0" Width="36" Height="30"
+                                    AutomationProperties.Name="Закрыть">
+                                <Path Data="M0,0 L13,13 M13,0 L0,13" Stroke="#DEDAD4" StrokeThickness="1.5"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
+                        <StackPanel Margin="0,0,6,0">
+                            <StackPanel Orientation="Horizontal" Margin="2,4,0,8">
+                                <Path Width="13" Height="13" Stretch="Uniform" Stroke="#8B8883" StrokeThickness="1.6"
+                                      Fill="Transparent" VerticalAlignment="Center"
+                                      Data="M12,2 L14.3,9.7 L22,12 L14.3,14.3 L12,22 L9.7,14.3 L2,12 L9.7,9.7 Z"/>
+                                <TextBlock x:Name="ProviderLabel" Style="{StaticResource FieldLabel}" Margin="7,0,0,0"
+                                           Text="провайдер" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <WrapPanel x:Name="ProviderHost"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="2,10,0,7">
+                                <Path Width="13" Height="13" Stretch="Uniform" Stroke="#8B8883" StrokeThickness="1.6"
+                                      Fill="Transparent" VerticalAlignment="Center"
+                                      Data="M5,9 V7 A5,5 0 0 1 15,7 V9 M4,9 H16 V19 H4 Z"/>
+                                <TextBlock x:Name="KeyLabel" Style="{StaticResource FieldLabel}" Margin="7,0,0,0"
+                                           Text="ключ" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Border Style="{StaticResource FieldBorder}">
+                                <PasswordBox x:Name="KeyBox" Style="{StaticResource FieldPassword}"
+                                             AutomationProperties.Name="API key"/>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" Margin="2,16,0,7">
+                                <Path Width="13" Height="13" Stretch="Uniform" Stroke="#8B8883" StrokeThickness="1.6"
+                                      Fill="Transparent" VerticalAlignment="Center"
+                                      Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M2,12 H22 M12,2 C16,6 16,18 12,22 M12,2 C8,6 8,18 12,22"/>
+                                <TextBlock x:Name="AddressLabel" Style="{StaticResource FieldLabel}" Margin="7,0,0,0"
+                                           Text="адрес" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Border Style="{StaticResource FieldBorder}">
+                                <TextBox x:Name="BaseBox" Style="{StaticResource FieldInput}"
+                                         AutomationProperties.Name="Base URL"/>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" Margin="2,16,0,7">
+                                <Path Width="13" Height="13" Stretch="Uniform" Stroke="#8B8883" StrokeThickness="1.6"
+                                      Fill="Transparent" VerticalAlignment="Center"
+                                      Data="M12,2 L21,7 V17 L12,22 L3,17 V7 Z M3,7 L12,12 L21,7 M12,12 V22"/>
+                                <TextBlock x:Name="ModelLabel" Style="{StaticResource FieldLabel}" Margin="7,0,0,0"
+                                           Text="модель" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="ModelBox" Grid.Column="0" IsEditable="True" Style="{StaticResource ModelCombo}"
+                                          Height="44" Padding="14,0" AutomationProperties.Name="Model"/>
+                                <Button Grid.Column="1" Style="{StaticResource GhostBtn}" Width="48" Height="44"
+                                        Margin="8,0,0,0" Click="OnLoadModels" ToolTip="GET /models"
+                                        AutomationProperties.Name="Загрузить список моделей"
+                                        AutomationProperties.HelpText="GET models">
+                                    <Path Width="20" Height="20" Stretch="Uniform" Stroke="#C9C4BD" StrokeThickness="1.8"
+                                          Fill="Transparent" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Data="M20,12 A8,8 0 1 1 12,4 M12,1 V7 H18"/>
+                                </Button>
+                            </Grid>
+
+                            <Border Background="#1E1D20" CornerRadius="14" BorderBrush="#2E2C30" BorderThickness="1"
+                                    Padding="14,10" Margin="0,16,0,0">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path x:Name="AutoAcceptGlyph" Width="18" Height="18" Stretch="Uniform"
+                                              Stroke="#C9F53B" StrokeThickness="1.8" Fill="Transparent"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Data="M20,13 C20,18 16.5,20.5 12.34,21.95 A1,1 0 0 1 11.67,21.94 C7.5,20.5 4,18 4,13 V6 A1,1 0 0 1 5,5 C7,5 9.5,3.8 11.24,2.28 A1.17,1.17 0 0 1 12.76,2.28 C14.51,3.81 17,5 19,5 A1,1 0 0 1 20,6 Z"/>
+                                        <Path Width="11" Height="11" Margin="-8,0,0,0" Stretch="Uniform"
+                                              Stroke="#C9F53B" StrokeThickness="2" Fill="Transparent"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Data="M3,6 L5,8 L9,3"/>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="AutoAcceptToggle" Style="{StaticResource SwitchToggle}"
+                                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                  AutomationProperties.Name="Авто-принятие действий"
+                                                  ToolTip="Авто-принятие всех команд и действий"
+                                                  AutomationProperties.HelpText="все команды и действия агента выполняются без подтверждения"/>
+                                </Grid>
+                            </Border>
+
+                            <Border Background="#1E1D20" CornerRadius="14" BorderBrush="#2E2C30" BorderThickness="1"
+                                    Padding="14,12" Margin="0,12,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Width="34" Height="34" VerticalAlignment="Center">
+                                        <Ellipse x:Name="StatusDot" Width="12" Height="12"
+                                                 Fill="#C9F53B" Opacity="0.35"/>
+                                        <Path x:Name="StatusCheck" Data="M4,12.5 L9.5,18 L20,6.5" Width="24" Height="24"
+                                              Stroke="#C9F53B" StrokeThickness="2.4" Fill="Transparent" Stretch="Uniform"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              Visibility="Collapsed"/>
+                                        <Path x:Name="StatusCross" Data="M6,6 L18,18 M18,6 L6,18" Width="22" Height="22"
+                                              Stroke="#FF5C38" StrokeThickness="2.2" Fill="Transparent" Stretch="Uniform"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                              Visibility="Collapsed"/>
+                                    </Grid>
+                                    <TextBlock x:Name="StatusText" Grid.Column="1" Margin="10,0,0,0"
+                                               TextWrapping="Wrap" FontSize="13.5" Foreground="#B8B2AA"
+                                               VerticalAlignment="Center"
+                                               Text="Проверьте подключение · Check the connection"/>
+                                </Grid>
+                            </Border>
+
+                            <Button x:Name="KeyLink" Style="{StaticResource GhostBtn}" HorizontalAlignment="Left"
+                                    Padding="0" Margin="2,12,0,0" Click="OnOpenKeyPage"
+                                    AutomationProperties.Name="Где взять ключ"
+                                    AutomationProperties.HelpText="откроется страница провайдера">
+                                <TextBlock x:Name="KeyLinkText" Text="Где взять ключ · Where to get a key"
+                                           FontSize="12.5" Foreground="#C9F53B"
+                                           TextDecorations="Underline"/>
+                            </Button>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Grid Grid.Row="2" Margin="0,14,0,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="TestBtn" Width="54" Height="54" Click="OnTest" Cursor="Hand"
+                                    AutomationProperties.Name="Test connection">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Grid>
+                                            <Ellipse x:Name="Ring" Stroke="#3C393D" StrokeThickness="1.6" Fill="#232124"/>
+                                            <Path Data="M4,12.5 L9.5,18 L20,6.5" Width="22" Height="22"
+                                                  Stroke="#C9F53B" StrokeThickness="2.4" Fill="Transparent"
+                                                  Stretch="Uniform" StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Ring" Property="Fill" Value="#2C292D"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </StackPanel>
+
+                        <Button x:Name="ContinueBtn" Style="{StaticResource PrimaryBtn}" HorizontalAlignment="Right"
+                                Width="230" Click="OnContinue" AutomationProperties.Name="Продолжить"
+                                AutomationProperties.HelpText="перейти к работе">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="ContinueText" Text="Продолжить · Continue" VerticalAlignment="Center"/>
+                                <Path Data="M3,2 L20,11 L3,20 L7,11 Z" Width="17" Height="17" Margin="12,0,0,0"
+                                      Fill="#23211E" Stretch="Uniform"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
